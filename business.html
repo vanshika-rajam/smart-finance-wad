@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Finance | Smart Finance</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #f5f8f6;
+        }
+
+        .bf-navbar {
+            background: #075c43;
+        }
+
+        .bf-navbar .navbar-brand,
+        .bf-navbar .nav-link {
+            color: white;
+        }
+
+        .bf-navbar .nav-link:hover {
+            color: #d5eadf;
+        }
+
+        .bf-heading {
+            color: #075c43;
+            font-weight: 700;
+        }
+
+        .bf-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .bf-section-title {
+            color: #174d3b;
+            font-weight: 700;
+        }
+
+        .bf-stat-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 22px;
+        }
+
+        .bf-sales-icon {
+            background: #e0f5e9;
+            color: #16834e;
+        }
+
+        .bf-purchase-icon {
+            background: #fff0dc;
+            color: #c27b20;
+        }
+
+        .bf-expense-icon {
+            background: #fde9e7;
+            color: #d9534f;
+        }
+
+        .bf-profit-icon {
+            background: #e5edfc;
+            color: #4169b2;
+        }
+
+        .bf-amount {
+            font-size: 23px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .bf-btn {
+            background: #08734f;
+            color: white;
+            border: none;
+        }
+
+        .bf-btn:hover {
+            background: #055a3e;
+            color: white;
+        }
+
+        .bf-chart-container {
+            position: relative;
+            height: 280px;
+        }
+
+        .bf-table th {
+            color: #52675e;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .bf-table td {
+            vertical-align: middle;
+        }
+
+        .bf-positive {
+            color: #16834e;
+            font-weight: 600;
+        }
+
+        .bf-negative {
+            color: #d9534f;
+            font-weight: 600;
+        }
+
+        .bf-footer {
+            color: #75857d;
+        }
+
+        @media (max-width: 576px) {
+            .bf-amount {
+                font-size: 20px;
+            }
+
+            .bf-chart-container {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar navbar-expand-lg bf-navbar">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="bi bi-wallet2 me-2"></i>Smart Finance
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button"
+                data-bs-toggle="collapse" data-bs-target="#businessNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="businessNav">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-house me-1"></i>Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="personal.html">
+                        Personal
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="business.html">
+                        Business
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-light btn-sm px-3" href="login.html">
+                        <i class="bi bi-box-arrow-right me-1"></i>Logout
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- MAIN DASHBOARD -->
+<main class="container py-4 py-md-5">
+
+    <!-- PAGE HEADING -->
+    <div class="mb-4">
+        <p class="text-secondary mb-1">Your business, under control.</p>
+
+        <h2 class="bf-heading">Business Finance Dashboard</h2>
+
+        <p class="text-secondary">
+            Track your sales, purchases, expenses and business profitability.
+        </p>
+    </div>
+
+
+    <!-- FINANCIAL SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+
+        <!-- TOTAL SALES -->
+        <div class="col-sm-6 col-xl-3">
+            <div class="card bf-card p-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-1">Total Sales</p>
+                        <h3 class="bf-amount bf-positive" id="totalSales">
+                            ₹0.00
+                        </h3>
+                    </div>
+
+                    <div class="bf-stat-icon bf-sales-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                </div>
+
+                <small class="text-secondary">Total business revenue</small>
+            </div>
+        </div>
+
+
+        <!-- TOTAL PURCHASES -->
+        <div class="col-sm-6 col-xl-3">
+            <div class="card bf-card p-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-1">Total Purchases</p>
+                        <h3 class="bf-amount" id="totalPurchases">
+                            ₹0.00
+                        </h3>
+                    </div>
+
+                    <div class="bf-stat-icon bf-purchase-icon">
+                        <i class="bi bi-cart3"></i>
+                    </div>
+                </div>
+
+                <small class="text-secondary">Total purchase cost</small>
+            </div>
+        </div>
+
+
+        <!-- OTHER EXPENSES -->
+        <div class="col-sm-6 col-xl-3">
+            <div class="card bf-card p-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-1">Other Expenses</p>
+                        <h3 class="bf-amount bf-negative" id="totalBusinessExpenses">
+                            ₹0.00
+                        </h3>
+                    </div>
+
+                    <div class="bf-stat-icon bf-expense-icon">
+                        <i class="bi bi-receipt"></i>
+                    </div>
+                </div>
+
+                <small class="text-secondary">Operating and worker costs</small>
+            </div>
+        </div>
+
+
+        <!-- NET PROFIT -->
+        <div class="col-sm-6 col-xl-3">
+            <div class="card bf-card p-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-1">Net Profit / Loss</p>
+                        <h3 class="bf-amount" id="netProfit">
+                            ₹0.00
+                        </h3>
+                    </div>
+
+                    <div class="bf-stat-icon bf-profit-icon">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                </div>
+
+                <small class="text-secondary">After all recorded costs</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- PROFIT CALCULATION INFORMATION -->
+    <div class="card bf-card p-3 mb-4">
+
+        <h6 class="bf-section-title mb-2">
+            <i class="bi bi-calculator me-2"></i>How Business Profit Is Calculated
+        </h6>
+
+        <div class="row g-2 text-center">
+
+            <div class="col-md-4">
+                <div class="p-2 rounded bg-light">
+                    <small class="text-secondary">Gross Profit</small>
+                    <p class="mb-0 fw-semibold">
+                        Sales − Purchases
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-2 rounded bg-light">
+                    <small class="text-secondary">Other Expenses</small>
+                    <p class="mb-0 fw-semibold">
+                        Operating + Worker Payments
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-2 rounded bg-light">
+                    <small class="text-secondary">Net Profit</small>
+                    <p class="mb-0 fw-semibold">
+                        Gross Profit − Other Expenses
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD BUSINESS TRANSACTION -->
+    <div class="card bf-card p-3 p-md-4 mb-4">
+
+        <div class="mb-3">
+            <h5 class="bf-section-title">
+                <i class="bi bi-plus-circle me-2"></i>
+                Add Business Transaction
+            </h5>
+
+            <p class="text-secondary small mb-0">
+                Record your daily sales, purchases and business expenses.
+            </p>
+        </div>
+
+
+        <form id="businessTransactionForm">
+
+            <input type="hidden" id="editBusinessTransactionId">
+
+            <div class="row g-3">
+
+                <!-- TRANSACTION TYPE -->
+                <div class="col-md-6">
+
+                    <label for="businessTransactionType" class="form-label">
+                        Transaction Type
+                    </label>
+
+                    <select class="form-select"
+                            id="businessTransactionType" required>
+
+                        <option value="">Select Transaction Type</option>
+                        <option value="Sale">Sale</option>
+                        <option value="Purchase">Purchase</option>
+                        <option value="Operating Expense">Operating Expense</option>
+                        <option value="Worker Payment">Worker Payment</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- AMOUNT -->
+                <div class="col-md-6">
+
+                    <label for="businessAmount" class="form-label">
+                        Amount (₹)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="businessAmount"
+                           min="0.01"
+                           step="0.01"
+                           placeholder="Enter amount"
+                           required>
+
+                </div>
+
+
+                <!-- CATEGORY -->
+                <div class="col-md-6">
+
+                    <label for="businessCategory" class="form-label">
+                        Category
+                    </label>
+
+                    <select class="form-select"
+                            id="businessCategory" required>
+
+                        <option value="">Select Category</option>
+                        <option value="Goods Purchase">Goods Purchase</option>
+                        <option value="Daily Sales">Daily Sales</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Worker Salary">Worker Salary</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DATE -->
+                <div class="col-md-6">
+
+                    <label for="businessDate" class="form-label">
+                        Date
+                    </label>
+
+                    <input type="date"
+                           class="form-control"
+                           id="businessDate"
+                           required>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="col-12">
+
+                    <label for="businessDescription" class="form-label">
+                        Description
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="businessDescription"
+                           placeholder="Example: Monthly shop electricity bill">
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="col-12 d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn bf-btn px-4"
+                            id="saveBusinessTransactionBtn">
+
+                        <i class="bi bi-plus-lg me-1"></i>
+                        Add Transaction
+
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            id="cancelBusinessEditBtn"
+                            hidden>
+
+                        Cancel Edit
+
+                    </button>
+
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+
+    <!-- BUSINESS CHARTS -->
+    <div class="row g-3 mb-4">
+
+        <!-- EXPENSE BREAKDOWN -->
+        <div class="col-lg-5">
+
+            <div class="card bf-card p-3 p-md-4">
+
+                <h5 class="bf-section-title mb-1">
+                    Business Expense Breakdown
+                </h5>
+
+                <p class="text-secondary small">
+                    Understand where your business money is spent.
+                </p>
+
+                <div class="bf-chart-container">
+                    <canvas id="businessExpenseChart"></canvas>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- MONTHLY BUSINESS CHART -->
+        <div class="col-lg-7">
+
+            <div class="card bf-card p-3 p-md-4">
+
+                <h5 class="bf-section-title mb-1">
+                    Monthly Business Performance
+                </h5>
+
+                <p class="text-secondary small">
+                    Compare sales and net profit over time.
+                </p>
+
+                <div class="bf-chart-container">
+                    <canvas id="businessMonthlyChart"></canvas>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- BUSINESS TRANSACTION HISTORY -->
+    <div class="card bf-card p-3 p-md-4">
+
+        <div class="mb-3">
+
+            <h5 class="bf-section-title mb-1">
+                <i class="bi bi-clock-history me-2"></i>
+                Business Transaction History
+            </h5>
+
+            <p class="text-secondary small mb-0">
+                View and manage all your business financial records.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="row g-2 mb-3">
+
+            <div class="col-md-4">
+
+                <input type="search"
+                       class="form-control"
+                       id="searchBusinessTransaction"
+                       placeholder="Search transactions...">
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <select class="form-select" id="filterBusinessType">
+
+                    <option value="All">All Transactions</option>
+                    <option value="Sale">Sales</option>
+                    <option value="Purchase">Purchases</option>
+                    <option value="Operating Expense">Operating Expenses</option>
+                    <option value="Worker Payment">Worker Payments</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <select class="form-select" id="filterBusinessCategory">
+
+                    <option value="All">All Categories</option>
+                    <option value="Goods Purchase">Goods Purchase</option>
+                    <option value="Daily Sales">Daily Sales</option>
+                    <option value="Rent">Rent</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Worker Salary">Worker Salary</option>
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-2">
+
+                <input type="month"
+                       class="form-control"
+                       id="filterBusinessMonth">
+
+            </div>
+
+        </div>
+
+
+        <!-- TRANSACTION TABLE -->
+        <div class="table-responsive">
+
+            <table class="table bf-table table-hover align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="businessTransactionTableBody">
+
+                    <tr>
+                        <td colspan="6"
+                            class="text-center text-secondary py-4">
+
+                            No business transactions added yet.
+
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- TABLE FOOTER -->
+        <div class="d-flex justify-content-between flex-wrap gap-2 mt-2">
+
+            <small class="text-secondary"
+                   id="businessTransactionCount">
+
+                0 transactions
+
+            </small>
+
+            <button class="btn btn-outline-success btn-sm"
+                    id="exportBusinessTransactionsBtn"
+                    type="button">
+
+                <i class="bi bi-download me-1"></i>
+                Export CSV
+
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="text-center py-4 bf-footer">
+
+    <p class="mb-0">
+        © 2026 Smart Finance | Manage your business wisely.
+    </p>
+
+</footer>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- BUSINESS JAVASCRIPT -->
+<script src="business.js"></script>
+
+</body>
+</html>
+

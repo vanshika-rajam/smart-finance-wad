@@ -1,0 +1,306 @@
+/* =================================
+   SMART FINANCE - PREMIUM HOME PAGE
+================================= */
+
+:root {
+    --sf-green: #486447;
+    --sf-dark-green: #344A38;
+    --sf-light-green: #E8EfE5;
+    --sf-gold: #c6a15B;
+    --sf-white: #F7F5EC;
+    --sf-text: #26352F;
+    --sf-muted: #626B5E;
+}
+
+/* Navigation */
+.sf-navbar {
+    background: #DDE8D8;
+    border-bottom: 1px solid #A4C39D;
+    position: relative;
+    z-index: 10;
+}
+
+.sf-brand {
+    color: var(--sf-green);
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.sf-brand i {
+    color: var(--sf-gold);
+    margin-right: 7px;
+}
+
+.sf-nav-link {
+    color: var(--sf-text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.sf-nav-link:hover {
+    color: var(--sf-dark-green);
+}
+
+.sf-login-btn {
+    background: var(--sf-green);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.sf-login-btn:hover {
+    background: var(--sf-dark-green);
+    color: white;
+}
+
+/* Hero Section */
+.sf-hero {
+    background: #E8EFE5;
+    overflow: hidden;
+}
+
+.sf-tag,
+.sf-section-label {
+    display: inline-block;
+    color: var(--sf-dark-green);
+    background: #DCEBD8;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sf-tag i {
+    color: var(--sf-gold);
+    margin-right: 5px;
+}
+
+.sf-hero-title {
+    color: var(--sf-dark-green);
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 750;
+    line-height: 1.18;
+    letter-spacing: -1.5px;
+}
+
+.sf-hero-title span {
+    color: #765B2E;
+}
+
+.sf-hero-text {
+    color: #354B34;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.sf-primary-btn {
+    background: var(--sf-green);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.sf-primary-btn:hover {
+    background: var(--sf-dark-green);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.sf-outline-btn {
+    border: 1px solid var(--sf-dark-green);
+    color: var(--sf-dark-green);
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.sf-outline-btn:hover {
+    background: var(--sf-green);
+    color: white;
+}
+
+.sf-trust-text {
+    color: #354B34;
+    font-size: 13px;
+}
+
+.sf-trust-text i {
+    color: var(--sf-gold);
+}
+
+/* Hero Visual Card */
+.sf-hero-visual {
+    background: #F7F5EC;
+    padding: 35px 25px;
+    border-radius: 22px;
+    border: 1px solid #D0E3CB;
+    box-shadow: 0 18px 50px rgba(4, 59, 46, 0.10);
+}
+
+.sf-visual-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sf-light-green);
+    color: var(--sf-green);
+    border-radius: 20px;
+    font-size: 35px;
+}
+
+.sf-hero-visual h3 {
+    color: var(--sf-dark-green);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.sf-hero-visual p {
+    color: var(--sf-muted);
+    font-size: 14px;
+}
+
+.sf-mini-card {
+    background: #F7F5EC;
+    padding: 20px 10px;
+    border: 1px solid #DCEBD8;
+    border-radius: 13px;
+    height: 100%;
+}
+
+.sf-mini-card i {
+    color: var(--sf-gold);
+    font-size: 25px;
+}
+
+.sf-mini-card h6 {
+    color: var(--sf-green);
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.sf-mini-card small {
+    color: var(--sf-muted);
+    font-size: 11px;
+}
+
+/* Finance Options */
+.sf-options {
+    background: #DDE8D8;
+}
+
+.sf-section-title {
+    color: var(--sf-dark-green);
+    font-size: 34px;
+    font-weight: 750;
+}
+
+.sf-section-text {
+    color: #354B34;
+}
+
+.sf-option-card {
+    background: #F7F5EC;
+    border: 1px solid #D0E3CB;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 8px 25px rgba(4, 59, 46, 0.06);
+    transition: 0.3s ease;
+}
+
+.sf-option-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--sf-gold);
+    box-shadow: 0 15px 35px rgba(4, 59, 46, 0.12);
+}
+
+.sf-card-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sf-light-green);
+    color: var(--sf-green);
+    border-radius: 15px;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+.sf-option-card h3 {
+    color: var(--sf-dark-green);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.sf-option-card p {
+    color: var(--sf-muted);
+    line-height: 1.8;
+    margin: 15px 0 22px;
+}
+
+.sf-card-link {
+    color: var(--sf-green);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.sf-card-link i {
+    color: var(--sf-gold);
+    margin-left: 5px;
+}
+
+.sf-card-link:hover {
+    color: var(--sf-dark-green);
+}
+
+/* Footer */
+.sf-footer {
+    background: var(--sf-dark-green);
+    color: white;
+}
+
+.sf-footer h5 {
+    font-weight: 700;
+}
+
+.sf-footer h5 i {
+    color: var(--sf-gold);
+}
+
+.sf-footer p {
+    color: #d0ded6;
+    margin-top: 10px;
+}
+
+.sf-footer small {
+    color: #b5c9be;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sf-hero-title {
+        font-size: 38px;
+    }
+
+    .sf-section-title {
+        font-size: 28px;
+    }
+
+    .sf-option-card {
+        padding: 25px;
+    }
+
+    .sf-hero-visual {
+        margin-top: 15px;
+    }
+}
+
