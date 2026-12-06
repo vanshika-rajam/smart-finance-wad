@@ -33,24 +33,11 @@ const exportTransactionsBtn = document.getElementById("exportTransactionsBtn");
 
 // 2. STORAGE AND TRANSACTION DATA
 
-// Personal transactions are stored separately from Business transactions.
-const PERSONAL_STORAGE_KEY = "smartFinancePersonalTransactions";
+const API_URL = "http://localhost:3000/api/transactions";
+
+const userId = localStorage.getItem("user_id");
 
 let transactions = [];
-
-try {
-    const savedTransactions = JSON.parse(
-        localStorage.getItem(PERSONAL_STORAGE_KEY)
-    );
-
-    transactions = Array.isArray(savedTransactions)
-        ? savedTransactions
-        : [];
-} catch (error) {
-    console.error("Unable to load personal transactions:", error);
-    transactions = [];
-}
-
 
 // 3. SAVE TRANSACTIONS
 
@@ -63,6 +50,33 @@ function saveTransactions() {
     } catch (error) {
         alert("Unable to save records. Browser storage may be full.");
         console.error(error);
+    }
+}
+
+// LOAD TRANSACTIONS FROM MYSQL
+
+async function loadTransactions() {
+    if (!userId) {
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}?user_id=${encodeURIComponent(userId)}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load transactions");
+        }
+
+        transactions = await response.json();
+        updateDashboard();
+
+    } catch (error) {
+        console.error("Error loading transactions:", error);
+        alert("Could not load transactions from the server.");
     }
 }
 
@@ -279,8 +293,7 @@ function displayTransactions() {
 
 
 // 8. ADD OR UPDATE TRANSACTION
-
-transactionForm.addEventListener("submit", function (event) {
+transactionForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
@@ -290,7 +303,6 @@ transactionForm.addEventListener("submit", function (event) {
     const date = transactionDate.value;
     const description = transactionDescription.value.trim();
 
-    // Validate the form.
     if (!type || !category || !date || !Number.isFinite(amount) || amount <= 0) {
         alert("Please enter valid transaction details.");
         return;
@@ -301,55 +313,61 @@ transactionForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // Editing an existing transaction.
-    if (editTransactionId.value !== "") {
+    const transactionData = {
+        user_id: userId,
+        type: type,
+        amount: amount,
+        category: category,
+        date: date,
+        description: description
+    };
 
-        const transaction = transactions.find(function (item) {
-            return item.id === editTransactionId.value;
-        });
+    try {
+        let response;
 
-        if (!transaction) {
-            alert("Transaction could not be found.");
-            resetForm();
-            return;
+        if (editTransactionId.value !== "") {
+
+            response = await fetch(
+                `${API_URL}/${editTransactionId.value}`,
+                {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(transactionData)
+                }
+            );
+
+        } else {
+
+            response = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(transactionData)
+            });
+
         }
 
-        transaction.type = type;
-        transaction.amount = amount;
-        transaction.category = category;
-        transaction.date = date;
-        transaction.description = description;
+        const result = await response.json();
 
-        alert("Transaction updated successfully!");
+        if (!response.ok) {
+            throw new Error(result.message || "Transaction could not be saved.");
+        }
 
-    } else {
+        alert(result.message || "Transaction saved successfully!");
 
-        // Creating a new transaction.
-        const newTransaction = {
-            id: Date.now().toString() + Math.random().toString(36).slice(2, 7),
-            type: type,
-            amount: amount,
-            category: category,
-            date: date,
-            description: description
-        };
+        resetForm();
+        await loadTransactions();
 
-        transactions.push(newTransaction);
-
-        alert("Transaction added successfully!");
-
+    } catch (error) {
+        console.error("Transaction error:", error);
+        alert(error.message);
     }
-
-    saveTransactions();
-    resetForm();
-    updateDashboard();
 
 });
 
 
 // 9. EDIT AND DELETE TRANSACTIONS
 
-transactionTableBody.addEventListener("click", function (event) {
+transactionTableBody.addEventListener("click", async function (event) {
 
     const button = event.target.closest("button[data-action]");
 
@@ -361,7 +379,7 @@ transactionTableBody.addEventListener("click", function (event) {
     const action = button.dataset.action;
 
     const transaction = transactions.find(function (item) {
-        return item.id === transactionId;
+        return String(item.id) === String(transactionId);
     });
 
     if (!transaction) {
@@ -388,7 +406,6 @@ transactionTableBody.addEventListener("click", function (event) {
             behavior: "smooth",
             block: "center"
         });
-
     }
 
     // DELETE
@@ -400,20 +417,36 @@ transactionTableBody.addEventListener("click", function (event) {
 
         if (confirmDelete) {
 
-            transactions = transactions.filter(function (item) {
-                return item.id !== transactionId;
-            });
+            try {
+                const response = await fetch(`${API_URL}/${transactionId}`, {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        user_id: userId
+                    })
+                });
 
-            saveTransactions();
+                const result = await response.json();
 
-            if (editTransactionId.value === transactionId) {
-                resetForm();
+                if (!response.ok) {
+                    throw new Error(result.message || "Delete failed.");
+                }
+
+                alert("Transaction deleted successfully!");
+
+                if (String(editTransactionId.value) === String(transactionId)) {
+                    resetForm();
+                }
+
+                await loadTransactions();
+
+            } catch (error) {
+                console.error("Delete error:", error);
+                alert(error.message);
             }
-
-            updateDashboard();
-
         }
-
     }
 
 });
@@ -762,5 +795,5 @@ function updateDashboard() {
 
 // 16. INITIALIZE DASHBOARD
 
-updateDashboard();
+loadTransactions();
 
