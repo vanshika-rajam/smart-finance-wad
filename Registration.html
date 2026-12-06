@@ -173,30 +173,48 @@
     <!-- Registration JavaScript -->
     <script>
 
-        function registerUser(event) {
+    async function registerUser(event) {
+    event.preventDefault();
 
-            event.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
-            let name = document.getElementById("name").value.trim();
-            let email = document.getElementById("email").value.trim();
-            let password = document.getElementById("password").value;
-            let confirmPassword = document.getElementById("confirmPassword").value;
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
 
-            // Check whether passwords match
-            if (password !== confirmPassword) {
-                alert("Passwords do not match!");
-                return;
-            }
+    try {
+        const response = await fetch("http://localhost:3000/api/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                password: password
+            })
+        });
 
-            // Save registration details in localStorage
-            localStorage.setItem("name", name);
-            localStorage.setItem("email", email);
-            localStorage.setItem("password", password);
+        const data = await response.json();
 
+        if (response.ok) {
             alert("Registration successful!");
-
             window.location.href = "login.html";
+        } else {
+            alert(data.message);
         }
+
+    } catch (error) {
+        console.error("Registration error:", error);
+        alert("Cannot connect to server. Please try again.");
+    }
+}
+
+       
 
     </script>
 

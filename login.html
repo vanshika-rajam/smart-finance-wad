@@ -132,31 +132,43 @@
 
     <!-- Login JavaScript -->
     <script>
-        function login(event) {
+      
+async function login(event) {
+    event.preventDefault();
 
-            event.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-            let email = document.getElementById("email").value.trim();
-            let password = document.getElementById("password").value;
+    try {
+        const response = await fetch("http://localhost:3000/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
 
-            let savedEmail = localStorage.getItem("email");
-            let savedPassword = localStorage.getItem("password");
+        const data = await response.json();
 
-            if (savedEmail === null || savedPassword === null) {
-                alert("No account found. Please register first.");
-                return;
-            }
+        if (response.ok) {
+            alert("Login successful!");
 
-            if (
-                email.toLowerCase() === savedEmail.toLowerCase() &&
-                password === savedPassword
-            ) {
-                alert("Login successful!");
-                window.location.href = "index.html";
-            } else {
-                alert("Invalid email or password. Please try again.");
-            }
+            // Save basic user details for the dashboard
+            localStorage.setItem("user_id", data.user.user_id);
+            localStorage.setItem("name", data.user.name);
+            localStorage.setItem("email", data.user.email);
+
+            window.location.href = "./index.html";
+        } else {
+            alert(data.message);
         }
+
+    } catch (error) {
+        console.error("Login error:", error);
+        alert("Cannot connect to server. Please try again.");
+    }
+}
+
     </script>
 
 </body>
